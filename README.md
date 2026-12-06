@@ -1,2 +1,0 @@
-# yard-belize
-Schedule app
