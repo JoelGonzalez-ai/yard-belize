@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TurfCycle 28 · Sign in</title>
+  <!-- Font Awesome for icons (optional, but helps with Google icon) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background-color: #f5f7fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* main card – subtle shadow, soft corners */
+    .auth-card {
+      max-width: 440px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -8px rgba(0, 30, 20, 0.12), 0 8px 16px -6px rgba(0, 20, 10, 0.08);
+      padding: 2.5rem 2rem 2rem;
+      transition: transform 0.2s ease;
+    }
+
+    /* brand area */
+    .brand {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #e9f3e6;
+      width: 4.2rem;
+      height: 4.2rem;
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; /* organic blob shape */
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      color: #1f4f2b;
+    }
+
+    .brand h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b2b1a;
+      margin-bottom: 0.25rem;
+      line-height: 1.2;
+    }
+
+    .brand .tagline {
+      font-size: 0.95rem;
+      color: #4a6653;
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .tagline i {
+      font-size: 0.8rem;
+      color: #4c8b5c;
+    }
+
+    /* toggle tabs (sign in / create account) */
+    .auth-tabs {
+      display: flex;
+      background: #f0f4ef;
+      border-radius: 3rem;
+      padding: 0.3rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.75rem 0.5rem;
+      border-radius: 2.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #3f5e4a;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #0b2b1a;
+      box-shadow: 0 4px 10px -4px rgba(0, 30, 15, 0.2);
+    }
+
+    .tab-btn:not(.active):hover {
+      color: #1c3a26;
+      background: #e6ede3;
+    }
+
+    /* form */
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .input-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1f3b29;
+      letter-spacing: 0.01em;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      font-size: 1rem;
+      border: 1.5px solid #d9e2d6;
+      border-radius: 1.5rem;
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: inherit;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: #2d7a4b;
+      box-shadow: 0 0 0 3px rgba(45, 122, 75, 0.15);
+    }
+
+    .input-field::placeholder {
+      color: #98ab9b;
+      font-weight: 400;
+    }
+
+    /* primary button */
+    .btn-primary {
+      background: #1e4620;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 0.9rem 1.5rem;
+      border: none;
+      border-radius: 2.5rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 0.5rem;
+      box-shadow: 0 6px 14px -6px rgba(20, 60, 30, 0.3);
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      background: #123016;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: #8d9f90;
+      font-size: 0.85rem;
+      margin: 0.5rem 0 0.2rem;
+      font-weight: 500;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1.5px solid #e0e8de;
+    }
+
+    .divider::before {
+      margin-right: 1rem;
+    }
+
+    .divider::after {
+      margin-left: 1rem;
+    }
+
+    /* google button */
+    .btn-google {
+      background: #ffffff;
+      border: 1.5px solid #d9e2d6;
+      border-radius: 2.5rem;
+      padding: 0.85rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #1e3a2a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .btn-google i {
+      color: #db4437; /* Google red, but we can keep it subtle or use normal */
+      font-size: 1.2rem;
+    }
+
+    .btn-google:hover {
+      background: #f9fbf8;
+      border-color: #b8cfb6;
+    }
+
+    .btn-google:active {
+      background: #f0f5ee;
+    }
+
+    /* small footer / legal */
+    .legal {
+      text-align: center;
+      margin-top: 1.8rem;
+      font-size: 0.75rem;
+      color: #829a86;
+      line-height: 1.5;
+    }
+
+    .legal a {
+      color: #2d6a4b;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .legal a:hover {
+      text-decoration: underline;
+    }
+
+    /* subtle micro-interactions */
+    .auth-card:hover {
+      transform: translateY(-2px);
+    }
+
+    /* create-account mode can hide sign-in only fields, but we keep both tabs */
+    /* for demo, we don't need to implement account creation, just visually match */
+    .hidden {
+      display: none !important;
+    }
+
+    /* we will just keep the same fields for simplicity, but toggle tab active state */
+    /* to simulate we can add a class to form? We'll just handle active tab visuals */
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-badge">
+        <i class="fas fa-seedling"></i>
+      </div>
+      <h1>TurfCycle 28</h1>
+      <div class="tagline">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Lawn maintenance routing on a rolling 28-day cycle.</span>
+      </div>
+    </div>
+
+    <!-- Sign in / Create account tabs (just UI, no backend) -->
+    <div class="auth-tabs">
+      <button class="tab-btn active" id="tabSignIn">Sign in</button>
+      <button class="tab-btn" id="tabCreate">Create account</button>
+    </div>
+
+    <!-- Main auth form (same for both modes but we keep it simple; actual app might change fields) -->
+    <form class="auth-form" id="authForm">
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" class="input-field" placeholder="you@example.com" autocomplete="email" required>
+      </div>
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" class="input-field" placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+
+      <button type="submit" class="btn-primary" id="submitBtn">
+        <i class="fas fa-arrow-right-to-bracket"></i> Sign in
+      </button>
+
+      <div class="divider">or</div>
+
+      <button type="button" class="btn-google" id="googleBtn">
+        <i class="fab fa-google"></i> Continue with Google
+      </button>
+    </form>
+
+    <div class="legal">
+      By continuing, you agree to TurfCycle's <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // UI-only toggle between "Sign in" and "Create account" tabs
+      const tabSignIn = document.getElementById('tabSignIn');
+      const tabCreate = document.getElementById('tabCreate');
+      const submitBtn = document.getElementById('submitBtn');
+      const authForm = document.getElementById('authForm');
+
+      // We don't change the form fields for this demo, but we reflect the active tab
+      function setActiveTab(activeTab) {
+        if (activeTab === 'signin') {
+          tabSignIn.classList.add('active');
+          tabCreate.classList.remove('active');
+          // change submit button text (optional)
+          submitBtn.innerHTML = '<i class="fas fa-arrow-right-to-bracket"></i> Sign in';
+          // change form autocomplete attributes (optional)
+          document.getElementById('password').autocomplete = 'current-password';
+        } else {
+          tabCreate.classList.add('active');
+          tabSignIn.classList.remove('active');
+          submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Create account';
+          document.getElementById('password').autocomplete = 'new-password';
+        }
+      }
+
+      tabSignIn.addEventListener('click', () => setActiveTab('signin'));
+      tabCreate.addEventListener('click', () => setActiveTab('create'));
+
+      // Prevent form submission and just demo a message
+      authForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const isCreate = tabCreate.classList.contains('active');
+        const action = isCreate ? 'Create account' : 'Sign in';
+        
+        if (!email || !password) {
+          alert('Please fill in both email and password.');
+          return;
+        }
+
+        // Simple validation demo
+        if (!email.includes('@')) {
+          alert('Please enter a valid email address.');
+          return;
+        }
+
+        // Show a friendly message (in real app, this would submit to backend)
+        alert(`[Demo] ${action} attempt with email: ${email}\n(No data sent – this is a static mockup of TurfCycle 28.)`);
+      });
+
+      // Google button demo
+      document.getElementById('googleBtn').addEventListener('click', () => {
+        alert('[Demo] Continue with Google (OAuth flow would start here).');
+      });
+
+      // small extra: set placeholder based on tab? not needed but nice.
+    })();
+  </script>
+</body>
+</html>
